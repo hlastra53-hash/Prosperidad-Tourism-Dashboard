@@ -76,6 +76,22 @@ display:flex;flex-direction:column;justify-content:center;margin-bottom:13px}
 .tag{display:inline-block;background:#e3f3e9;color:#146443;padding:4px 9px;border-radius:30px;font-size:.72rem;font-weight:800}
 [data-testid="stCaptionContainer"]{color:#718278}
 footer{visibility:hidden}
+/* FORCE GREEN TEXT INSIDE SIDEBAR DROPDOWNS */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] * {
+    color: #0B5942 !important;
+    -webkit-text-fill-color: #0B5942 !important;
+}
+
+/* Dropdown options */
+[data-baseweb="popover"] * {
+    color: #0B5942 !important;
+    -webkit-text-fill-color: #0B5942 !important;
+}
+
+/* Keep dropdown background white */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
