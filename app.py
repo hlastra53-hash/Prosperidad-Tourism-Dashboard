@@ -29,6 +29,24 @@ html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
 [data-testid="stSidebar"] *{color:#f4fbf6}
 [data-testid="stSidebar"] hr{border-color:rgba(255,255,255,.18)}
 [data-testid="stSidebar"] [data-testid="stRadio"] label{padding:.45rem .5rem;border-radius:9px}
+
+/* Sidebar dropdowns: dark readable text on light select fields */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div{
+    background-color:#ffffff !important;
+    border:1px solid #d7e4dc !important;
+    border-radius:9px !important;
+}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] span,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] input{
+    color:#17352b !important;
+    -webkit-text-fill-color:#17352b !important;
+}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg{fill:#17352b !important}
+[data-baseweb="popover"] [role="option"]{
+    color:#17352b !important;
+    background:#ffffff !important;
+}
+
 h1,h2,h3,h4{font-family:'Manrope',sans-serif;color:#123e30;letter-spacing:-.02em}
 h1{font-weight:800}
 [data-testid="stMetric"]{background:rgba(255,255,255,.92);border:1px solid #dcebe1;border-radius:15px;padding:13px 16px;box-shadow:0 3px 12px #153d2b0c}
