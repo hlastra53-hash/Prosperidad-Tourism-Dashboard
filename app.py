@@ -343,7 +343,7 @@ elif page == "Interpretation & Insights":
     st.write("Interpretations are generated from the currently filtered sample.")
     sums=df.groupby("Destination")["Visitor_Count"].sum().sort_values(ascending=False)
     st.metric("Highest cumulative visitor count",sums.index[0],f"{int(sums.iloc[0]):,} simulated visitor-count units")
-    st.image(image_bytes(INSIGHTS_PHOTO),caption="Uploaded waterfall reference photo",width=450)
+    st.image(image_bytes(INSIGHTS_PHOTO),caption="Uploaded waterfall reference photo",width=650)
     st.info("These patterns are not official tourism findings. Recalculate insights after authorized records are obtained.")
 
 elif page == "Decision Support":
