@@ -180,7 +180,7 @@ if page == "Home":
     k3.metric("📅 Peak Month",str(peak),help="Month with the highest total in the selected sample.")
     a,b=st.columns([1,1],gap="small")
     with a:
-        panel("🔎 1. Data Exploration")
+        panel("🔎 Data Exploration")
         tabs=st.tabs(["Overview","Trends","Distributions","Missing Data"])
         with tabs[0]:
             x,y=st.columns([.8,1.2])
@@ -207,7 +207,7 @@ if page == "Home":
             st.caption("Missing-value check is based on the currently filtered records.")
         panel_end()
     with b:
-        panel("⚙️ 2. Data Mining Analysis")
+        panel("⚙️ Data Mining Analysis")
         target=destination_filter if destination_filter!="All Destinations" else destinations[0]
         series=raw[raw["Destination"]==target].sort_values("Period_Date")
         evaluation=model_eval(series["Visitor_Count"])
@@ -234,7 +234,7 @@ if page == "Home":
         panel_end()
     c,d=st.columns([1.1,1],gap="small")
     with c:
-        panel("📊 3. Interactive Visualization")
+        panel("📊 Interactive Visualization")
         f1,f2=st.columns(2)
         with f1:
             st.caption("Destination comparison")
@@ -248,7 +248,7 @@ if page == "Home":
                 title="Destination Share"),215),use_container_width=True)
         panel_end()
     with d:
-        panel("💡 4. Interpretation & Insights")
+        panel("💡 Interpretation & Insights")
         if len(df):
             totals=df.groupby("Destination")["Visitor_Count"].sum().sort_values(ascending=False)
             st.markdown(f'<div class="insight">🟢 {peak} has the highest total visitor count in the selected sample.</div>',unsafe_allow_html=True)
@@ -258,7 +258,7 @@ if page == "Home":
         panel_end()
     e,f=st.columns([1,1],gap="small")
     with e:
-        panel("🎯 5. Decision Support")
+        panel("🎯 Decision Support")
         topdest=df.groupby("Destination")["Visitor_Count"].sum().idxmax() if len(df) else "—"
         st.markdown("**Recommended Actions**")
         st.markdown(f"🟢 Review site facilities and visitor-flow readiness during {peak}, the highest month in the sample.")
@@ -270,7 +270,7 @@ if page == "Home":
         st.caption("Priority must be confirmed by tourism personnel using actual capacity, safety, and visitor data.")
         panel_end()
     with f:
-        panel("📄 6. Reporting")
+        panel("📄 Reporting")
         st.markdown("**Download reports for decision-makers**")
         csv=df[["Record_ID","Destination","Year","Month","Period","Visitor_Count"]].to_csv(index=False).encode()
         st.download_button("⬇ Download CSV",csv,"prosperidad_tourism_filtered.csv","text/csv",use_container_width=True)
@@ -298,7 +298,7 @@ Peak month in sample: {peak}
         panel_end()
 
 elif page == "Data Exploration":
-    st.header("1. Data Exploration")
+    st.header("Data Exploration")
     st.write("Dataset overview, summary statistics, trends, distributions, and missing-value analysis.")
     st.dataframe(df[["Record_ID","Destination","Year","Month","Period","Visitor_Count"]],use_container_width=True,hide_index=True)
     l,r=st.columns(2)
@@ -311,7 +311,7 @@ elif page == "Data Exploration":
     st.dataframe(df.isna().sum().to_frame("Missing values"))
 
 elif page == "Data Mining Analysis":
-    st.header("2. Data Mining Analysis")
+    st.header("Data Mining Analysis")
     st.write("Forecasting algorithms are evaluated with chronological training and testing data.")
     target=st.selectbox("Destination for model evaluation",destinations)
     s=raw[raw["Destination"]==target].sort_values("Period_Date")
@@ -326,7 +326,7 @@ elif page == "Data Mining Analysis":
     else: st.warning("Insufficient monthly records for this evaluation.")
 
 elif page == "Interactive Visualization":
-    st.header("3. Interactive Visualization")
+    st.header("Interactive Visualization")
     st.write("Use the sidebar filters to compare destinations and explore visitor trends.")
     monthly=df.groupby(["Period_Date","Destination"],as_index=False)["Visitor_Count"].sum()
     st.plotly_chart(layout_chart(px.line(monthly,x="Period_Date",y="Visitor_Count",color="Destination",markers=True,
@@ -338,7 +338,7 @@ elif page == "Interactive Visualization":
         names="Destination",values="Visitor_Count",hole=.55,title="Destination share")),use_container_width=True)
 
 elif page == "Interpretation & Insights":
-    st.header("4. Interpretation & Insights")
+    st.header("Interpretation & Insights")
     st.write("Interpretations are generated from the currently filtered sample.")
     sums=df.groupby("Destination")["Visitor_Count"].sum().sort_values(ascending=False)
     st.metric("Highest cumulative visitor count",sums.index[0],f"{int(sums.iloc[0]):,} simulated visitor-count units")
@@ -346,7 +346,7 @@ elif page == "Interpretation & Insights":
     st.info("These patterns are not official tourism findings. Recalculate insights after authorized records are obtained.")
 
 elif page == "Decision Support":
-    st.header("5. Decision Support")
+    st.header("Decision Support")
     st.write("Potential management actions linked to analytical indicators.")
     st.dataframe(pd.DataFrame([
         ["Forecasted visitor increase","Review staffing, sanitation, safety, and visitor-flow readiness."],
@@ -357,7 +357,7 @@ elif page == "Decision Support":
     st.warning("Recommendations are decision-support prompts, not automatic policy decisions. Validate with the Municipal Tourism Office.")
 
 elif page == "Reporting":
-    st.header("6. Reporting")
+    st.header("Reporting")
     st.write("Download filtered records and an analytical summary.")
     st.dataframe(df,use_container_width=True,hide_index=True)
     st.download_button("Download filtered CSV",df.to_csv(index=False).encode(),
