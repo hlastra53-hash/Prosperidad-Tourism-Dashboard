@@ -38,12 +38,16 @@ html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
 }
 [data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] span,
 [data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] input{
-    color:#17352b !important;
-    -webkit-text-fill-color:#17352b !important;
+    color:#0b5942 !important;
+    -webkit-text-fill-color:#0b5942 !important;
 }
-[data-testid="stSidebar"] [data-testid="stSelectbox"] svg{fill:#17352b !important}
-[data-baseweb="popover"] [role="option"]{
-    color:#17352b !important;
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg{
+    fill:#0b5942 !important;
+}
+[data-baseweb="popover"] [role="option"],
+[data-baseweb="popover"] [role="option"] *{
+    color:#0b5942 !important;
+    -webkit-text-fill-color:#0b5942 !important;
     background:#ffffff !important;
 }
 
