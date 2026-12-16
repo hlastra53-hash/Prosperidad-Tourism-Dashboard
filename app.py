@@ -31,21 +31,27 @@ html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
 [data-testid="stSidebar"] [data-testid="stRadio"] label{padding:.45rem .5rem;border-radius:9px}
 
 /* Sidebar dropdowns: dark readable text on light select fields */
-[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div{
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="group"]{
     background-color:#ffffff !important;
     border:1px solid #d7e4dc !important;
     border-radius:9px !important;
 }
-[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] span,
-[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] input{
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="group"] *,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] input{
+    color:#17352b !important;
+    -webkit-text-fill-color:#17352b !important;
+    opacity:1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] svg{fill:#17352b !important}
+[data-baseweb="popover"] [role="option"], [data-baseweb="popover"] [role="option"] *,
+[role="listbox"] [role="option"], [role="listbox"] [role="option"] *{
     color:#17352b !important;
     -webkit-text-fill-color:#17352b !important;
 }
-[data-testid="stSidebar"] [data-testid="stSelectbox"] svg{fill:#17352b !important}
-[data-baseweb="popover"] [role="option"]{
-    color:#17352b !important;
-    background:#ffffff !important;
-}
+[data-baseweb="popover"] [role="option"], [role="listbox"] [role="option"]{background-color:#ffffff}
+[data-baseweb="popover"] [role="option"]:hover, [role="listbox"] [role="option"]:hover{background-color:#e7f5ed}
 
 h1,h2,h3,h4{font-family:'Manrope',sans-serif;color:#123e30;letter-spacing:-.02em}
 h1{font-weight:800}
